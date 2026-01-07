@@ -8,8 +8,9 @@ const Body = () => {
 
   const fetchProfiles = async (count) => {
     try {
+        const randNumber=Math.floor(Math.random()*10000+1);
       const res = await axios.get(
-        `https://api.github.com/users?per_page=${count}`
+        `https://api.github.com/users?since=${randNumber}&per_page=${count}`
       )
       setProfile(res.data)
     } catch (error) {
